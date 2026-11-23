@@ -1,0 +1,14 @@
+<p class = "barra">
+    <button type="button" class="btn" (click)="abrirModal()">Añadir Personaje</button>
+</p>
+
+@if (modalAbierto()) {
+    <div class="fondo" (click)="cerrarModal()">
+        <div class="ventana" (click)="$event.stopPropagation()">
+            <h2>Nuevo Personaje</h2>
+            <app-nuevo-personaje (guardado)="cerrarModal()" (cancelado)="cerrarModal()" />
+        </div>
+    </div>
+ }
+
+<app-listar-personajes></app-listar-personajes>

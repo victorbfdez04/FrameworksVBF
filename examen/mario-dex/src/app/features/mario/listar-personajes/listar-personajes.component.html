@@ -1,0 +1,11 @@
+<ul>
+    @for (p of personajes(); track p.id){
+        <li class="tarjeta">
+            <h3>{{ p.nombre }}</h3>
+            <p>Tipo: {{ p.tipo }}</p>
+            <p>Nivel de Poder: {{ p.nivelPoder }}</p>
+        </li>
+    } @empty {
+        <li>No hay personajes</li>
+    }
+</ul>

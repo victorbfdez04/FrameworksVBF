@@ -1,0 +1,28 @@
+<form (ngSubmit)="onGuardar(f)" #f="ngForm">
+    <p>
+        <label for="nombre">Nombre del personaje:</label>
+        <input id="nombre" name="nombre" [(ngModel)]="datos.nombre" required minlength="2" #nombre="ngModel"/>
+        @if (nombre.invalid && nombre.touched){
+            <small class="error">Nombre invalido, minimo 2 caracteres</small>
+        }
+    </p>    
+    <p>
+        <label for="tipo">Tipo o cartegoria:</label>
+        <select id="tipo" name="tipo" [(ngModel)]="datos.tipo" required>
+            @for (t of tipos; track t){
+                <option [value]="t">{{t}}</option>
+            }
+        </select>
+    </p>
+    <p>
+        <label for="poder">Nivel de poder del personaje:</label>
+        <input id="poder" name="poder" type="number" min="1" max="100" [(ngModel)]="datos.nivelPoder" required #poder="ngModel"/>
+        @if (poder.invalid && poder.touched){
+            <small class="error">Nivel de poder invalido, entre 1 y 100</small>
+        }
+    </p>  
+    <p class="acciones">
+        <button type="button" class="btn-sec" (click)="cancelado.emit()">Cancelar</button>
+        <button class="btn" [disabled]="f.invalid">Guardar</button>
+    </p>
+</form>
