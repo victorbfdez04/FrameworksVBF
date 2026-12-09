@@ -1,0 +1,34 @@
+{
+  "alumnos": [
+    {
+      "id": "1",
+      "nombre": "Ana",
+      "apellidos": "López García",
+      "curso": "SMR"
+    },
+    {
+      "id": "2",
+      "nombre": "Carlos",
+      "apellidos": "Martín Pérez",
+      "curso": "DAM"
+    },
+    {
+      "id": "3",
+      "nombre": "Lucía",
+      "apellidos": "Sánchez Ruiz",
+      "curso": "SMR"
+    },
+    {
+      "nombre": "a",
+      "apellidos": "a",
+      "curso": "SMR",
+      "id": "4"
+    },
+    {
+      "nombre": "b",
+      "apellidos": "b",
+      "curso": "SMR",
+      "id": "5"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<h2>Alumnos</h2>
+
+@if (mensaje()) {
+  <p class="mensaje">{{ mensaje() }}</p>
+}
+
+<form (ngSubmit)="guardar()" #f="ngForm">
+  <input name="nombre" [(ngModel)]="formulario.nombre" placeholder="Nombre" required>
+  <input name="apellidos" [(ngModel)]="formulario.apellidos" placeholder="Apellidos" required>
+
+  <select name="curso" [(ngModel)]="formulario.curso">
+    <option value="SMR">SMR</option>
+    <option value="DAM">DAM</option>
+  </select>
+
+  <button type="submit" [disabled]="f.invalid">
+    {{ editandoId ? 'Actualizar' : 'Añadir' }}
+  </button>
+
+  @if (editandoId) {
+    <button type="button" (click)="cancelar()">Cancelar</button>
+  }
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Apellidos</th>
+      <th>Curso</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (a of alumnos(); track a.id) {
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.nombre }}</td>
+        <td>{{ a.apellidos }}</td>
+        <td>{{ a.curso }}</td>
+        <td>
+          <button type="button" (click)="editar(a)">Editar</button>
+          <button type="button" (click)="cambiarCurso(a)">Cambiar curso (PATCH)</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
