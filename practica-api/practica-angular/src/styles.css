@@ -1,1 +1,42 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --fondo: #eef1f5;
+  --papel: #ffffff;
+  --tinta: #14213d;
+  --tinta-suave: #5b6478;
+  --linea: #dde2ea;
+  --acento: #3b6bff;
+
+  --smr: #0e7c86;
+  --smr-fondo: #dcf1f2;
+  --dam: #5b3fd1;
+  --dam-fondo: #e8e4fb;
+
+  --ok: #1b7a3e;
+  --ok-fondo: #e3f4e8;
+  --error: #b3261e;
+  --error-fondo: #fbe9e7;
+
+  --fuente-titulo: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --fuente-texto: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
