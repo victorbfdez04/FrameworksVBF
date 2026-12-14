@@ -1,0 +1,19 @@
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-header bg-white py-3">
+    <h3 class="h5 mb-0 fw-bold text-primary">Equipos Participantes</h3>
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      @for (equipo of equipos; track equipo.id) {
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="border rounded p-3 h-100 bg-light">
+            <span class="badge bg-secondary mb-2">{{ equipo.deporte }}</span>
+            <h4 class="h6 fw-bold mb-1">{{ equipo.nombre }}</h4>
+            <p class="small mb-1 text-muted">Curso: {{ equipo.curso }}</p>
+            <p class="small mb-0">Capitán: <strong>{{ equipo.capitan }}</strong></p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

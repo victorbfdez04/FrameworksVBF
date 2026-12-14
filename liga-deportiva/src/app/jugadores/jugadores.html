@@ -1,0 +1,23 @@
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-header bg-white py-3">
+    <h3 class="h5 mb-0 fw-bold text-primary">Jugadores Inscritos</h3>
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      @for (jugador of jugadores; track jugador.id) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="d-flex align-items-center gap-3 border rounded p-2">
+            <img [src]="jugador.avatar" [alt]="jugador.nombre" width="45" height="45" class="rounded-circle">
+            <div>
+              <div class="fw-bold small">{{ jugador.nombre }} (#{{ jugador.dorsal }})</div>
+              <div class="text-muted small">{{ jugador.equipo }} - {{ jugador.deporte }}</div>
+              @if (jugador.posicion) {
+                <span class="badge bg-secondary mt-1">{{ jugador.posicion }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

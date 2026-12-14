@@ -1,0 +1,10 @@
+<div class="mb-4">
+  <h2 class="h4 fw-bold text-primary">Panel de Jugador / Usuario</h2>
+  <p class="text-muted">Consulta los partidos de tu equipo: <strong>{{ equipoUsuario }}</strong></p>
+</div>
+
+<app-partidos [rol]="'normal'" [filtroEquipo]="equipoUsuario"></app-partidos>
+<app-clasificaciones></app-clasificaciones>
+<app-jugadores></app-jugadores>
+<app-equipos></app-equipos>
+<app-noticias></app-noticias>

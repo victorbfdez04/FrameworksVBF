@@ -1,0 +1,12 @@
+<div class="mb-4">
+  <h2 class="h4 fw-bold text-primary">Panel de Árbitro</h2>
+  <p class="text-muted">Árbitro: <strong>{{ nombreArbitro }}</strong>. Aquí tienes los partidos asignados para arbitrar.</p>
+</div>
+
+<app-partidos
+  [rol]="'arbitro'"
+  [filtroArbitro]="nombreArbitro"
+  [filtroArbitroAlternativo]="usuarioArbitro">
+</app-partidos>
+<app-clasificaciones></app-clasificaciones>
+<app-noticias></app-noticias>

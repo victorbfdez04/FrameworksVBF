@@ -1,0 +1,63 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6 col-lg-5">
+    <div class="card shadow border-0">
+      <div class="card-body p-4">
+        <div class="text-center mb-3">
+          <img src="logoDAM2.jpg" alt="Logo Liga" class="rounded mb-2" width="70">
+          <h2 class="h4 fw-bold text-primary">Iniciar Sesión</h2>
+          <p class="text-muted small">Accede con tu cuenta de la Liga Deportiva</p>
+        </div>
+
+        @if (mensajeError) {
+          <div class="alert alert-danger py-2">{{ mensajeError }}</div>
+        }
+
+        <form (ngSubmit)="alIniciarSesion()">
+          <div class="mb-3">
+            <label for="usuario" class="form-label fw-semibold">Usuario</label>
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              class="form-control"
+              placeholder="Introduce tu usuario"
+              [(ngModel)]="usuarioIngresado"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="contrasena" class="form-label fw-semibold">Contraseña</label>
+            <input
+              type="password"
+              id="contrasena"
+              name="contrasena"
+              class="form-control"
+              placeholder="Introduce tu contraseña"
+              [(ngModel)]="contrasenaIngresada"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 fw-semibold" [disabled]="cargando">{{ cargando ? 'Comprobando...' : 'Entrar' }}</button>
+        </form>
+
+        <div class="text-center mt-3">
+          <span class="small text-muted">¿No tienes cuenta? </span>
+          <a routerLink="/registro" class="small fw-semibold">Regístrate aquí</a>
+        </div>
+
+        <hr>
+        <div class="small text-muted">
+          <strong>Usuarios de prueba (contraseña: 123):</strong>
+          <ul class="mb-0 mt-1 ps-3">
+            <li>Admin: <code>admin</code></li>
+            <li>Usuario normal: <code>usuario1</code> (Mario Pérez - Los Mambas 2ºDAM)</li>
+            <li>Capitán: <code>capitan1</code> (Los Mambas 2ºDAM) / <code>capitan2</code> (Titanes del IES)</li>
+            <li>Árbitro: <code>arbitro1</code> (Antonio Prieto - Baloncesto)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

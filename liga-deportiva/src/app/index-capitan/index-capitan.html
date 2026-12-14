@@ -1,0 +1,11 @@
+<div class="mb-4">
+  <h2 class="h4 fw-bold text-primary">Panel de Capitán</h2>
+  <p class="text-muted">
+    Equipo: <strong>{{ equipoCapitan }}</strong>. Puedes visualizar tus partidos e introducir el resultado una vez disputados.
+  </p>
+</div>
+
+<app-partidos [rol]="'capitan'" [filtroEquipo]="equipoCapitan"></app-partidos>
+<app-clasificaciones></app-clasificaciones>
+<app-jugadores></app-jugadores>
+<app-noticias></app-noticias>

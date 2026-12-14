@@ -1,0 +1,88 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-md-7 col-lg-6">
+    <div class="card shadow border-0">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold text-primary text-center mb-3">Registro de Usuario</h2>
+
+        @if (mensajeError) { <div class="alert alert-danger py-2">{{ mensajeError }}</div> }
+
+        <form (ngSubmit)="alRegistrar()">
+          <div class="mb-3">
+            <label for="nombre" class="form-label fw-semibold">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              class="form-control"
+              placeholder="Ej: Alejandro Gómez"
+              [(ngModel)]="nombreIngresado"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="usuario" class="form-label fw-semibold">Nombre de usuario</label>
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              class="form-control"
+              placeholder="Ej: agomez"
+              [(ngModel)]="usuarioIngresado"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="contrasena" class="form-label fw-semibold">Contraseña</label>
+            <input
+              type="password"
+              id="contrasena"
+              name="contrasena"
+              class="form-control"
+              [(ngModel)]="contrasenaIngresada"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="tipo" class="form-label fw-semibold">Tipo de rol</label>
+            <select id="tipo" name="tipo" class="form-select" [(ngModel)]="tipoSeleccionado">
+              <option value="normal">Usuario Normal (Jugador / Alumno)</option>
+              <option value="capitan">Capitán de Equipo</option>
+              <option value="arbitro">Árbitro</option>
+            </select>
+          </div>
+
+          @if (tipoSeleccionado === 'normal' || tipoSeleccionado === 'capitan') {
+            <div class="mb-3">
+              <label for="equipo" class="form-label fw-semibold">Equipo al que pertenece</label>
+              <select id="equipo" name="equipo" class="form-select" [(ngModel)]="equipoSeleccionado">
+                @for (eq of equipos; track eq.id) {
+                  <option [value]="eq.nombre">{{ eq.nombre }} ({{ eq.deporte }})</option>
+                }
+              </select>
+            </div>
+          }
+
+          @if (tipoSeleccionado === 'arbitro') {
+            <div class="mb-3">
+              <label for="deporte" class="form-label fw-semibold">Deporte que arbitra</label>
+              <select id="deporte" name="deporte" class="form-select" [(ngModel)]="deporteSeleccionado">
+                <option value="Baloncesto">Baloncesto</option>
+                <option value="Fútbol Sala">Fútbol Sala</option>
+                <option value="Voleibol">Voleibol</option>
+                <option value="Tenis">Tenis</option>
+              </select>
+            </div>
+          }
+
+          <div class="d-flex justify-content-between align-items-center mt-4">
+            <a routerLink="/login" class="btn btn-outline-secondary">Volver al Login</a>
+            <button type="submit" class="btn btn-primary fw-semibold" [disabled]="cargando">{{ cargando ? 'Creando...' : 'Crear Cuenta' }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

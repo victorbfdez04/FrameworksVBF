@@ -1,0 +1,35 @@
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-header bg-white py-3">
+    <h3 class="h5 mb-0 fw-bold text-primary">Clasificación General</h3>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <thead class="table-primary">
+          <tr>
+            <th>Equipo</th>
+            <th>Deporte</th>
+            <th>PJ</th>
+            <th>PG</th>
+            <th>PE</th>
+            <th>PP</th>
+            <th>Puntos</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of clasificaciones; track item.id) {
+            <tr>
+              <td class="fw-semibold">{{ item.equipo }}</td>
+              <td>{{ item.deporte }}</td>
+              <td>{{ item.pj }}</td>
+              <td>{{ item.pg }}</td>
+              <td>{{ item.pe }}</td>
+              <td>{{ item.pp }}</td>
+              <td class="fw-bold text-primary">{{ item.detallePuntos || item.puntos }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

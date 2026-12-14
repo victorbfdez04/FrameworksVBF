@@ -1,0 +1,21 @@
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-header bg-white py-3">
+    <h3 class="h5 mb-0 fw-bold text-primary">Árbitros Oficiales</h3>
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      @for (arbitro of arbitros; track arbitro.id) {
+        <div class="col-12 col-md-4">
+          <div class="border rounded p-3 bg-light h-100">
+            <h4 class="h6 fw-bold mb-1">{{ arbitro.nombre }}</h4>
+            <span class="badge bg-secondary mb-2">{{ arbitro.deporte }}</span>
+            @if (arbitro.rol) {
+              <p class="small mb-1"><strong>Rol:</strong> {{ arbitro.rol }}</p>
+            }
+            <p class="small mb-0 text-muted">{{ arbitro.horario || arbitro.curso }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

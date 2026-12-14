@@ -1,0 +1,53 @@
+<div class="fondo" (click)="cerrarModal()"></div>
+<dialog open class="rounded shadow border-0 p-4">
+  <h3 class="h5 fw-bold text-primary mb-2">Editar Partido (Administrador)</h3>
+  <p class="small text-muted mb-3">{{ partido.equipoLocal }} vs {{ partido.equipoVisitante }} ({{ partido.deporte }})</p>
+
+  @if (partido.estado === 'pendiente_revision') {
+    <div class="alert alert-danger py-2 small">
+      <strong>Discrepancia entre capitanes:</strong><br>
+      Cap. Local: <strong>{{ partido.resultadoCapitanLocal }}</strong> |
+      Cap. Visitante: <strong>{{ partido.resultadoCapitanVisitante }}</strong>
+    </div>
+  }
+
+  @if (mensajeError) { <div class="alert alert-danger py-2 small">{{ mensajeError }}</div> }
+
+  <form (ngSubmit)="alGuardar()">
+    <div class="row g-2 mb-2">
+      <div class="col-6">
+        <label class="form-label fw-semibold small">Goles/Puntos Local</label>
+        <input type="number" class="form-control form-control-sm" name="golesLocal" [(ngModel)]="partido.golesLocal" />
+      </div>
+      <div class="col-6">
+        <label class="form-label fw-semibold small">Goles/Puntos Visitante</label>
+        <input type="number" class="form-control form-control-sm" name="golesVisitante" [(ngModel)]="partido.golesVisitante" />
+      </div>
+    </div>
+
+    <div class="row g-2 mb-2">
+      <div class="col-6">
+        <label class="form-label fw-semibold small">Fecha</label>
+        <input type="date" class="form-control form-control-sm" name="fecha" [(ngModel)]="partido.fecha" />
+      </div>
+      <div class="col-6">
+        <label class="form-label fw-semibold small">Árbitro</label>
+        <select class="form-select form-select-sm" name="arbitro" [(ngModel)]="partido.arbitro">
+          @for (arb of arbitros; track arb.id) {
+            <option [value]="arb.nombre">{{ arb.nombre }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold small">Ubicación</label>
+      <input type="text" class="form-control form-control-sm" name="ubicacion" [(ngModel)]="partido.ubicacion" />
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-secondary btn-sm" (click)="cerrarModal()">Cancelar</button>
+      <button type="submit" class="btn btn-success btn-sm" [disabled]="guardando">{{ guardando ? 'Guardando...' : 'Guardar Cambios' }}</button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,31 @@
+<div class="fondo" (click)="cerrarModal()"></div>
+<dialog open class="rounded shadow border-0 p-4">
+  <h3 class="h5 fw-bold text-primary mb-2">Introducir Resultado (Capitán)</h3>
+  <p class="small text-muted mb-3">
+    Equipo: <strong>{{ equipoCapitan }}</strong> | Partido: {{ partido.equipoLocal }} vs {{ partido.equipoVisitante }}
+  </p>
+
+  @if (mensajeError) { <div class="alert alert-warning py-2 small">{{ mensajeError }}</div> }
+
+  <form (ngSubmit)="alEnviarResultado()">
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="form-label fw-semibold small">{{ partido.equipoLocal }}</label>
+        <input type="number" min="0" class="form-control" name="golesLocal" [(ngModel)]="golesLocal" required />
+      </div>
+      <div class="col-6">
+        <label class="form-label fw-semibold small">{{ partido.equipoVisitante }}</label>
+        <input type="number" min="0" class="form-control" name="golesVisitante" [(ngModel)]="golesVisitante" required />
+      </div>
+    </div>
+
+    <p class="small text-muted">
+      Si ambos capitanes coinciden en el resultado se guardará definitivamente; si no coinciden quedará pendiente de revisión por el administrador.
+    </p>
+
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-secondary btn-sm" (click)="cerrarModal()">Cancelar</button>
+      <button type="submit" class="btn btn-primary btn-sm" [disabled]="guardando">{{ guardando ? 'Enviando...' : 'Confirmar Resultado' }}</button>
+    </div>
+  </form>
+</dialog>
